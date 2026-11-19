@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  padding: 0;
+  /* Lock the viewport. This is a game, not a scrolling webpage. */
+  overflow: hidden; 
+  background-color: #000; 
+  color: #fff;
+  
+  /* Baseline retro feel for the greybox */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  /* Prevent blue highlight boxes when clicking rapidly */
+  user-select: none; 
+  -webkit-user-select: none;
+}
+
+/* CRT Screen Hardware Animations */
+@keyframes screen-flicker {
+  0% { opacity: 0.991; }
+  50% { opacity: 0.999; }
+  100% { opacity: 0.993; }
+}
+
+/* Base Terminal Stacking Layout */
+.crt-terminal-layer {
+  position: relative;
+}
+
+/* The Scanline and RGB Aperture Grille Mask Layer */
+.crt-terminal-layer::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  
+  /* Subtle Horizontal Scanline + Minimal RGB Phosphor Verticals */
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+  
+  z-index: 150; /* Sits over the game map but safely beneath dialogue headers at z-[200] */
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  animation: screen-flicker 0.2s infinite;
+}
+
+/* The Physical Glass Tube Overlay (Radial Vignette Shadow) */
+.crt-terminal-layer::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  /* Deep shadow framing the edges to mimic old 90s display housings */
+  background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%);
+  z-index: 151;
+  pointer-events: none;
+}
+
+/* Utility Custom Retro Classes */
+@layer utilities {
+  /* Subtle Green Monochrome Cathode Glow */
+  .text-glow-green {
+    text-shadow: 
+      0 0 4px rgba(74, 222, 128, 0.5),
+      0 0 12px rgba(74, 222, 128, 0.2);
+  }
+
+  /* Distinct High-Contrast Terminal Chromatic Bleed */
+  .chromatic-text {
+    text-shadow: 
+      -1px 0 rgba(239, 68, 68, 0.4), 
+       1px 0 rgba(6, 182, 212, 0.4);
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.env*
+.DS_Store
+repomix-output.xml
+*.tsbuildinfo
+next-env.d.ts
