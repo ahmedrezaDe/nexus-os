@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus OS: a portfolio you walk through</title>
+<meta name="description" content="An explorable, game-style browser world built with Next.js, XState and GSAP.">
+<style>
+  :root { --bg:#07090b; --card:#0f1317; --line:#1e252c; --text:#e8ecef; --muted:#93a0ab; --accent:#4fd1c5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 ui-monospace,"SF Mono",Menlo,monospace; }
+  main { max-width:960px; margin:0 auto; padding:64px 24px; }
+  h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; margin:0 0 16px; letter-spacing:-0.02em; }
+  h2 { font-size:1.3rem; margin:48px 0 16px; }
+  p.lead { font-size:1.2rem; color:var(--muted); max-width:640px; margin:0 0 28px; }
+  .btns a { display:inline-block; padding:10px 18px; border-radius:8px; margin:0 8px 8px 0; text-decoration:none; font-weight:600; }
+  .primary { background:var(--accent); color:#04140e; }
+  .secondary { border:1px solid var(--line); color:var(--text); }
+  img { width:100%; border:1px solid var(--line); border-radius:12px; margin-top:40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow-x:auto; font-size:0.9rem; }
+  footer { margin-top:64px; color:var(--muted); font-size:0.9rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>A portfolio you walk through, not scroll through.</h1>
+  <p class="lead">Nexus OS is an explorable, game-style world in the browser. Walk a retro CRT base, inspect terminals, fix a broken robot, and unlock new districts with cinematic transitions.</p>
+  <div class="btns">
+    <a class="primary" href="https://github.com/ahmedrezaDe/nexus-os">View on GitHub</a>
+  </div>
+  <img src="screenshot.png" alt="Nexus OS Founder Garage district with terminal, robot and mission board">
+
+  <h2>Inside</h2>
+  <div class="grid">
+    <div class="card"><h3>Four districts</h3><p>Founder Garage, Launch Bay, Knowledge Archive and Workshop, each with objects to discover.</p></div>
+    <div class="card"><h3>Cinematic transitions</h3><p>GSAP sequences carry you between districts.</p></div>
+    <div class="card"><h3>State-machine world</h3><p>XState keeps walking, focusing and progress predictable.</p></div>
+    <div class="card"><h3>Reskin it</h3><p>All story content lives in plain TypeScript data files. Tell your own story.</p></div>
+  </div>
+
+  <h2>Run it locally</h2>
+<pre><code>git clone https://github.com/ahmedrezaDe/nexus-os.git
+cd nexus-os
+npm ci
+npm run dev</code></pre>
+  <p>Move with W A S D, interact with E.</p>
+
+  <footer>Early prototype · Built by Ahmed Reza</footer>
+</main>
+</body>
+</html>
