@@ -84,4 +84,4 @@ Designed and specified by Ahmed Reza. Much of the code was written with AI codin
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author for now. Open an issue if you would like to reuse it.
+[MIT](LICENSE). Use it, change it and ship it, including commercially.
